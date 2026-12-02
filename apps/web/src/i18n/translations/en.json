@@ -21937,5 +21937,23 @@
   "9ed416604a3e6a5f": "The conversation stays with the thread. Files stay in their current folder.",
   "6837963e9a802a65": "Current folder",
   "cf13d3cec58613fb": "No project",
-  "dbdefddd97dbdbac": "Move thread"
+  "dbdefddd97dbdbac": "Move thread",
+  "8111331c6edb2e9b": "Group threads by work item",
+  "1012712b761275b4": "Reset work item grouping to default",
+  "d77d2ca7edaa5752": "Fold threads that share a ticket or pull request into one row. They match on a linked issue, a linked pull request, or the linked tracker's issue key in a branch or title.",
+  "6c311ce653d5587f": "ticket issue pull request key branch sidebar fold related threads",
+  "3df9ac0246265562": "Needs you",
+  "62c49d11e3c7e98a": "Working",
+  "983d22678415b068": "Done",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " thread"],
+        "other": [["count"], " threads"]
+      }
+    ]
+  ]
 }

@@ -23835,5 +23835,25 @@
   "9ed416604a3e6a5f": "Historia rozmowy zostanie w wątku. Pliki pozostaną w bieżącym folderze.",
   "6837963e9a802a65": "Bieżący folder",
   "cf13d3cec58613fb": "Brak projektu",
-  "dbdefddd97dbdbac": "Przenieś wątek"
+  "dbdefddd97dbdbac": "Przenieś wątek",
+  "8111331c6edb2e9b": "Grupuj wątki według zadania",
+  "1012712b761275b4": "Zresetuj grupowanie według zadania do domyślnego",
+  "d77d2ca7edaa5752": "Łączy w jeden wiersz wątki dotyczące tego samego zgłoszenia lub pull requesta. Są dopasowywane po powiązanym zgłoszeniu, powiązanym pull requeście albo kluczu zgłoszenia powiązanego systemu w nazwie gałęzi lub tytule.",
+  "6c311ce653d5587f": "zgłoszenie issue pull request klucz gałąź pasek boczny grupuj powiązane wątki",
+  "3df9ac0246265562": "Czeka na ciebie",
+  "62c49d11e3c7e98a": "Pracuje",
+  "983d22678415b068": "Gotowe",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " wątek"],
+        "few": [["count"], " wątki"],
+        "many": [["count"], " wątków"],
+        "other": [["count"], " wątku"]
+      }
+    ]
+  ]
 }

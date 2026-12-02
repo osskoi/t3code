@@ -22241,5 +22241,23 @@
   "9ed416604a3e6a5f": "O histórico da conversa é mantido. Os arquivos ficam na pasta atual.",
   "6837963e9a802a65": "Pasta atual",
   "cf13d3cec58613fb": "Nenhum projeto",
-  "dbdefddd97dbdbac": "Mover thread"
+  "dbdefddd97dbdbac": "Mover thread",
+  "8111331c6edb2e9b": "Agrupar threads por item de trabalho",
+  "1012712b761275b4": "Redefinir o agrupamento por item de trabalho para o padrão",
+  "d77d2ca7edaa5752": "Junta em uma linha as threads que compartilham um ticket ou pull request. Elas correspondem por uma issue vinculada, um pull request vinculado ou a chave de issue do rastreador vinculado em um branch ou título.",
+  "6c311ce653d5587f": "ticket issue pull request chave branch barra lateral agrupar threads relacionadas",
+  "3df9ac0246265562": "Precisa de você",
+  "62c49d11e3c7e98a": "Trabalhando",
+  "983d22678415b068": "Concluído",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " thread"],
+        "other": [["count"], " threads"]
+      }
+    ]
+  ]
 }

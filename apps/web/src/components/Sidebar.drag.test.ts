@@ -38,9 +38,11 @@ function layout(
     const height =
       item.kind === "thread"
         ? (item.section === "pinned" || item.section === "active" ? cardHeight : 36) * scale
-        : item.marker === "pinned-header" || item.marker === "pinned-divider"
-          ? 0
-          : (item.marker.endsWith("placeholder") ? 0 : 32) * scale;
+        : item.kind === "work-item"
+          ? (1 + item.keys.length) * 36 * scale
+          : item.marker === "pinned-header" || item.marker === "pinned-divider"
+            ? 0
+            : (item.marker.endsWith("placeholder") ? 0 : 32) * scale;
     const rect = { top, height, bottom: top + height, left: 0, right: 260, width: 260 };
     top += height + 1;
     return rect;
@@ -528,6 +530,33 @@ describe("sidebar drag projection", () => {
     expect(byTime.get("a2")?.y).toBe(-83);
     expect(byTime.get(sidebarMarkerId("working-header"))).toEqual(stationary);
     expect(byTime.get("w")).toEqual(stationary);
+  });
+
+  it("moves a work item and its rows as one block", () => {
+    const workItem: SidebarListItem = {
+      kind: "work-item",
+      id: "ABC-1",
+      section: "active",
+      keys: ["w1", "w2"],
+    };
+    const items = [
+      pinnedHeader,
+      divider,
+      thread("a1", "active"),
+      workItem,
+      thread("a2", "active"),
+      settledHeader,
+      marker("settled-placeholder"),
+    ];
+    const settle = resolveSidebarDropTarget(items, "a2", sidebarMarkerId("settled-header"));
+    expect(settle?.activeOrder).toEqual(["a1", "w1", "w2"]);
+
+    const result = preview(
+      { items, settledOrder: ["a1"], settledExpanded: false },
+      "a1",
+      sidebarMarkerId("settled-header"),
+    );
+    expect(result.get(sidebarListItemId(workItem))).toEqual({ ...stationary, y: -83 });
   });
 
   it("updates the projection when the target or measured geometry changes", () => {

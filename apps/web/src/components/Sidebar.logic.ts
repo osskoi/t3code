@@ -6,6 +6,10 @@ import {
   resolveThreadWorkingStartedAt,
 } from "@t3tools/client-runtime/state/models";
 import { isShownUnderParent, movedThreadCopyKeys } from "@t3tools/client-runtime/state/threads";
+import {
+  groupThreadsByWorkItem,
+  type ThreadWorkItem,
+} from "@t3tools/client-runtime/state/thread-work-items";
 import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
 import { threadPullRequestSearchTerms } from "@t3tools/shared/threadPullRequests";
 import * as React from "react";
@@ -230,12 +234,25 @@ export function sidebarMarkerId(marker: SidebarListMarker): string {
   return `${SIDEBAR_MARKER_PREFIX}${marker}`;
 }
 
+/** A work item's sidebar tree row; its thread rows name it as their parent. */
+export function sidebarWorkItemRowId(workItemId: string): string {
+  return `work-item:${workItemId}`;
+}
+
 export type SidebarListItem =
   | { readonly kind: "thread"; readonly key: string; readonly section: SidebarSection }
+  // Its thread rows move with it as one block: `keys` are the rows it shows, in order.
+  | {
+      readonly kind: "work-item";
+      readonly id: string;
+      readonly section: SidebarSection;
+      readonly keys: readonly string[];
+    }
   | { readonly kind: "marker"; readonly marker: SidebarListMarker };
 
 export function sidebarListItemId(item: SidebarListItem): string {
-  return item.kind === "thread" ? item.key : sidebarMarkerId(item.marker);
+  if (item.kind === "thread") return item.key;
+  return item.kind === "work-item" ? sidebarWorkItemRowId(item.id) : sidebarMarkerId(item.marker);
 }
 
 function sectionAtSidebarSlot(items: readonly SidebarListItem[], index: number): SidebarSection {
@@ -281,8 +298,10 @@ export function resolveSidebarDropTarget(
         item.marker === "settled-header"
       )
         break;
-    } else if (currentSection === "pinned") pinnedOrder.push(item.key);
-    else activeOrder.push(item.key);
+    } else {
+      const keys = item.kind === "work-item" ? item.keys : [item.key];
+      (currentSection === "pinned" ? pinnedOrder : activeOrder).push(...keys);
+    }
   }
   return { section, pinnedOrder, activeOrder };
 }
@@ -1074,6 +1093,81 @@ export function resolveSidebarFolderDot(
   if (hasUnread) return "unread";
   if (statuses.has("working") || statuses.has("preparing")) return "working";
   return null;
+}
+
+export type SidebarWorkItemStatus = "waiting" | "running" | "done";
+
+/** A work item reads as its most urgent thread: one that needs you, then one at work. */
+export function resolveSidebarWorkItemStatus(
+  threads: ReadonlyArray<ThreadStatusInput & SidebarThreadStatusInput>,
+): SidebarWorkItemStatus {
+  let status: SidebarWorkItemStatus = "done";
+  for (const thread of threads) {
+    switch (resolveSidebarRowStatus(thread)) {
+      case "approval":
+      case "input":
+      case "request":
+      case "failed":
+      case "limited":
+        return "waiting";
+      case "preparing":
+      case "working":
+      case "waiting":
+        status = "running";
+        break;
+    }
+  }
+  return status;
+}
+
+export interface SidebarWorkItemEntry {
+  readonly kind: "work-item";
+  readonly workItem: ThreadWorkItem;
+  /** Every thread of the work item in this list. */
+  readonly threads: readonly SidebarThreadSummary[];
+  /** The rows it shows: all of them while open, else only the open thread's. */
+  readonly shownThreads: readonly SidebarThreadSummary[];
+  readonly expanded: boolean;
+}
+
+export type SidebarListEntry =
+  | { readonly kind: "thread"; readonly thread: SidebarThreadSummary }
+  | SidebarWorkItemEntry;
+
+/**
+ * A list's rows with the threads of each shared work item folded under one row. A closed work
+ * item still lists the open thread, like a closed folder.
+ */
+export function groupSidebarWorkItems(input: {
+  readonly threads: readonly SidebarThreadSummary[];
+  readonly workItemByThreadKey: ReadonlyMap<string, ThreadWorkItem>;
+  readonly expandedIds: ReadonlySet<string>;
+  readonly routeThreadKey: string | null;
+}): readonly SidebarListEntry[] {
+  const keyOf = (thread: SidebarThreadSummary) =>
+    scopedThreadKey(scopeThreadRef(thread.environmentId, thread.id));
+  return groupThreadsByWorkItem(input.threads, (thread) =>
+    input.workItemByThreadKey.get(keyOf(thread)),
+  ).map((entry) => {
+    if (entry.kind === "thread") return entry;
+    const expanded = input.expandedIds.has(entry.workItem.id);
+    return {
+      ...entry,
+      expanded,
+      shownThreads: expanded
+        ? entry.threads
+        : entry.threads.filter((thread) => keyOf(thread) === input.routeThreadKey),
+    };
+  });
+}
+
+/** The thread rows a list of entries shows, in order. */
+export function sidebarEntryThreads(
+  entries: readonly SidebarListEntry[],
+): readonly SidebarThreadSummary[] {
+  return entries.flatMap((entry) =>
+    entry.kind === "thread" ? [entry.thread] : entry.shownThreads,
+  );
 }
 
 /**

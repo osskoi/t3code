@@ -22336,5 +22336,23 @@
   "9ed416604a3e6a5f": "L’historique de la conversation est conservé. Les fichiers restent dans leur dossier actuel.",
   "6837963e9a802a65": "Dossier actuel",
   "cf13d3cec58613fb": "Aucun projet",
-  "dbdefddd97dbdbac": "Déplacer le fil"
+  "dbdefddd97dbdbac": "Déplacer le fil",
+  "8111331c6edb2e9b": "Regrouper les fils par élément de travail",
+  "1012712b761275b4": "Réinitialiser le regroupement par élément de travail à la valeur par défaut",
+  "d77d2ca7edaa5752": "Réunit en une seule ligne les fils qui partagent un ticket ou une pull request. Ils sont associés par un ticket lié, une pull request liée ou la clé de ticket du gestionnaire lié dans une branche ou un titre.",
+  "6c311ce653d5587f": "ticket problème pull request clé branche barre latérale regrouper fils liés",
+  "3df9ac0246265562": "Attend votre action",
+  "62c49d11e3c7e98a": "En cours",
+  "983d22678415b068": "Terminé",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " fil"],
+        "other": [["count"], " fils"]
+      }
+    ]
+  ]
 }

@@ -22227,5 +22227,23 @@
   "9ed416604a3e6a5f": "La conversación sigue en el hilo. Los archivos se quedan en su carpeta actual.",
   "6837963e9a802a65": "Carpeta actual",
   "cf13d3cec58613fb": "Sin proyecto",
-  "dbdefddd97dbdbac": "Mover hilo"
+  "dbdefddd97dbdbac": "Mover hilo",
+  "8111331c6edb2e9b": "Agrupar hilos por tarea",
+  "1012712b761275b4": "Restablecer la agrupación por tarea al valor predeterminado",
+  "d77d2ca7edaa5752": "Reúne en una sola fila los hilos que comparten un ticket o una pull request. Coinciden por una incidencia vinculada, una pull request vinculada o la clave de incidencia del gestor vinculado en una rama o un título.",
+  "6c311ce653d5587f": "ticket incidencia pull request clave rama barra lateral agrupar hilos relacionados",
+  "3df9ac0246265562": "Te necesita",
+  "62c49d11e3c7e98a": "Trabajando",
+  "983d22678415b068": "Terminado",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " hilo"],
+        "other": [["count"], " hilos"]
+      }
+    ]
+  ]
 }

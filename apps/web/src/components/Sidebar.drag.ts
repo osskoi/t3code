@@ -11,7 +11,7 @@ import {
 
 const stationary = { x: 0, y: 0, scaleX: 1, scaleY: 1 };
 const hidden = { ...stationary, scaleY: 0 };
-type ThreadItem = Extract<SidebarListItem, { kind: "thread" }>;
+type RowItem = Exclude<SidebarListItem, { kind: "marker" }>;
 type Layout = Parameters<SortingStrategy>[0];
 const isShelfHeader = (item: SidebarListItem | undefined) =>
   item?.kind === "marker" &&
@@ -114,7 +114,7 @@ export function createSidebarSortingStrategy(input: {
     if (active?.kind !== "thread" || !over || !rects[0]) return [];
     const target = resolveSidebarDropTarget(items, active.key, sidebarListItemId(over));
     if (!target) return [];
-    const groups: Record<SidebarSection, ThreadItem[]> = {
+    const groups: Record<SidebarSection, RowItem[]> = {
       pinned: [],
       active: [],
       working: [],
@@ -130,6 +130,10 @@ export function createSidebarSortingStrategy(input: {
           const height = rects[index]?.height;
           if (height) headerScale ??= height / 32;
         }
+        continue;
+      }
+      if (item.kind === "work-item") {
+        groups[item.section].push(item);
         continue;
       }
       if (item.section === "pinned" || item.section === "active" || item.section === "working")
@@ -150,13 +154,17 @@ export function createSidebarSortingStrategy(input: {
           ? input.settledOrder
           : (input.activeOrder ?? target.activeOrder);
     const ranks = new Map(order.map((key, index) => [key, index]));
-    const rank = ranks.get(active.key) ?? Number.POSITIVE_INFINITY;
+    const rankOf = (key: string) => ranks.get(key) ?? Number.POSITIVE_INFINITY;
+    const rank = rankOf(active.key);
     const index = group.findIndex(
-      (item) => (ranks.get(item.key) ?? Number.POSITIVE_INFINITY) > rank,
+      (item) =>
+        (item.kind === "work-item" ? Math.min(...item.keys.map(rankOf)) : rankOf(item.key)) > rank,
     );
     group.splice(index < 0 ? group.length : index, 0, { ...active, section: target.section });
     const settledOrder = (
-      input.settledOrder.length > 0 ? input.settledOrder : groups.settled.map((item) => item.key)
+      input.settledOrder.length > 0
+        ? input.settledOrder
+        : groups.settled.flatMap((item) => (item.kind === "work-item" ? item.keys : [item.key]))
     ).filter((key) => key !== active.key || target.section === "settled");
     const visible = input.settledExpanded
       ? settledOrder.slice(0, input.settledVisibleCount ?? settledOrder.length)
