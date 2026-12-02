@@ -22744,5 +22744,23 @@
   "b04d07a7e53f477b": "The OpenRouter model that transcribes your dictation.",
   "e7099a2abf7a2773": "tts text to speech speak read aloud Grok OpenRouter ElevenLabs voice playback",
   "9cbfb8fc9be6b579": ["Watching pull requests ", ["references"]],
-  "8aa9ad39cfb09049": "Relay is limiting agent activity updates from this environment."
+  "8aa9ad39cfb09049": "Relay is limiting agent activity updates from this environment.",
+  "8111331c6edb2e9b": "Group threads by work item",
+  "1012712b761275b4": "Reset work item grouping to default",
+  "d77d2ca7edaa5752": "Fold threads that share a ticket or pull request into one row. They match on a linked issue, a linked pull request, or the linked tracker's issue key in a branch or title.",
+  "6c311ce653d5587f": "ticket issue pull request key branch sidebar fold related threads",
+  "3df9ac0246265562": "Needs you",
+  "62c49d11e3c7e98a": "Working",
+  "983d22678415b068": "Done",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " thread"],
+        "other": [["count"], " threads"]
+      }
+    ]
+  ]
 }

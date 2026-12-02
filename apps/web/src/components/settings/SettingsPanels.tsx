@@ -557,6 +557,10 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.sidebarWorkingShelfEnabled !== DEFAULT_UNIFIED_SETTINGS.sidebarWorkingShelfEnabled
       ? [gt`Working section`]
       : []),
+    ...(settings.sidebarWorkItemGroupingEnabled !==
+    DEFAULT_UNIFIED_SETTINGS.sidebarWorkItemGroupingEnabled
+      ? [gt`Group threads by work item`]
+      : []),
     ...(settings.sidebarAutoSettleAfterDays !== DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleAfterDays
       ? [gt`Auto-settle inactive threads`]
       : []),
@@ -754,6 +758,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       sidebarProjectGroupingMode: DEFAULT_UNIFIED_SETTINGS.sidebarProjectGroupingMode,
       sidebarProjectSortOrder: DEFAULT_UNIFIED_SETTINGS.sidebarProjectSortOrder,
       sidebarWorkingShelfEnabled: DEFAULT_UNIFIED_SETTINGS.sidebarWorkingShelfEnabled,
+      sidebarWorkItemGroupingEnabled: DEFAULT_UNIFIED_SETTINGS.sidebarWorkItemGroupingEnabled,
       sidebarAutoSettleAfterDays: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleAfterDays,
       sidebarAutoSettleKeepPullRequests: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleKeepPullRequests,
       sidebarAutoSettleOnMerge: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleOnMerge,
@@ -1006,6 +1011,38 @@ export function GeneralSettingsPanel() {
                 updateSettings({ sidebarWorkingShelfEnabled: Boolean(checked) })
               }
               aria-label={gt`Working section`}
+            />
+          }
+        />
+        <SettingsRow
+          {...setting("work-item-grouping")}
+          description={
+            <T>
+              Fold threads that share a ticket or pull request into one row. They match on a linked
+              issue, a linked pull request, or the linked tracker's issue key in a branch or title.
+            </T>
+          }
+          resetAction={
+            settings.sidebarWorkItemGroupingEnabled !==
+            DEFAULT_UNIFIED_SETTINGS.sidebarWorkItemGroupingEnabled ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset work item grouping to default`}
+                onClick={() =>
+                  updateSettings({
+                    sidebarWorkItemGroupingEnabled:
+                      DEFAULT_UNIFIED_SETTINGS.sidebarWorkItemGroupingEnabled,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.sidebarWorkItemGroupingEnabled}
+              onCheckedChange={(checked) =>
+                updateSettings({ sidebarWorkItemGroupingEnabled: Boolean(checked) })
+              }
+              aria-label={gt`Group threads by work item`}
             />
           }
         />

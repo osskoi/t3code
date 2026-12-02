@@ -45,6 +45,12 @@ Enabled by default (**Settings → General → Working section**, per device). U
 
 On web and desktop, drag a thread in **Active** to change its position. When a thread returns from **Working**, it goes to the top of **Active**. The other threads keep their order.
 
+### Group threads by work item
+
+On web and desktop, threads that share a ticket or pull request fold into one row (**Settings → General → Group threads by work item**, per device, on by default). The row shows the issue key and title, how many threads it holds, the most urgent status among them (needs you, then working, then done), and the pull request's state. Click it to expand or collapse; each row remembers its state.
+
+Threads match on a linked issue, then a linked pull request, then an issue key in the branch name or title. Keys in branches and titles are read only for projects linked to a standalone issue tracker (**Settings → Source control & issues → Issue trackers**), using the keys of the linked teams or projects. Pinned and Settled threads stay ungrouped, and a work item only folds threads that sit in the same section.
+
 ### Group threads by project (beta)
 
 Enable **Settings → Labs → Boring sidebar (group by project)** on web, desktop, or mobile (per device) to group active threads into collapsible project folders. Pinned threads stay above; Snoozed and Settled stay below. In this mode, the Working section and active thread reordering are disabled (dragging a thread onto the composer on web/desktop still works).

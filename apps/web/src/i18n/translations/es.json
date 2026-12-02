@@ -23030,5 +23030,23 @@
   "b04d07a7e53f477b": "El modelo de OpenRouter que transcribe tu dictado.",
   "e7099a2abf7a2773": "tts texto a voz hablar leer en voz alta voz reproducción Grok OpenRouter ElevenLabs",
   "9cbfb8fc9be6b579": ["Siguiendo las solicitudes de incorporación ", ["references"]],
-  "8aa9ad39cfb09049": "El relay está limitando las actualizaciones de actividad del agente de este entorno."
+  "8aa9ad39cfb09049": "El relay está limitando las actualizaciones de actividad del agente de este entorno.",
+  "8111331c6edb2e9b": "Agrupar hilos por tarea",
+  "1012712b761275b4": "Restablecer la agrupación por tarea al valor predeterminado",
+  "d77d2ca7edaa5752": "Reúne en una sola fila los hilos que comparten un ticket o una pull request. Coinciden por una incidencia vinculada, una pull request vinculada o la clave de incidencia del gestor vinculado en una rama o un título.",
+  "6c311ce653d5587f": "ticket incidencia pull request clave rama barra lateral agrupar hilos relacionados",
+  "3df9ac0246265562": "Te necesita",
+  "62c49d11e3c7e98a": "Trabajando",
+  "983d22678415b068": "Terminado",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " hilo"],
+        "other": [["count"], " hilos"]
+      }
+    ]
+  ]
 }
