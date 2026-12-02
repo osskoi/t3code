@@ -22230,7 +22230,7 @@
   "dbdefddd97dbdbac": "Mover hilo",
   "8111331c6edb2e9b": "Agrupar hilos por tarea",
   "1012712b761275b4": "Restablecer la agrupación por tarea al valor predeterminado",
-  "d77d2ca7edaa5752": "Reúne en una sola fila los hilos que comparten un ticket o una pull request. Coinciden por una incidencia vinculada, una pull request vinculada o la clave de incidencia del gestor vinculado en una rama o un título.",
+  "38c5e11a95803e14": "Muestra los hilos bajo una fila del ticket o la pull request a la que pertenecen. Coinciden por una incidencia vinculada, una pull request vinculada o la clave de incidencia del gestor vinculado en una rama o un título.",
   "6c311ce653d5587f": "ticket incidencia pull request clave rama barra lateral agrupar hilos relacionados",
   "3df9ac0246265562": "Te necesita",
   "62c49d11e3c7e98a": "Trabajando",

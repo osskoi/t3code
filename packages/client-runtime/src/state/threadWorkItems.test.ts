@@ -99,17 +99,18 @@ describe("resolveThreadWorkItems", () => {
     for (const member of ["build", "review", "fixes"]) {
       expect(workItems.get(key(member))).toBe(workItem);
     }
-    expect(workItems.has(key("other-ticket"))).toBe(false);
+    expect(workItems.get(key("other-ticket"))).toMatchObject({ key: "ABC-1234" });
     expect(workItems.has(key("other-project"))).toBe(false);
 
     const entries = groupThreadsByWorkItem(
       [threads[4]!, threads[2]!, threads[0]!, threads[5]!],
       (candidate) => workItems.get(key(candidate.id)),
     );
-    expect(entries.map((entry) => entry.kind)).toEqual(["thread", "work-item", "thread"]);
     expect(
-      entries[1]?.kind === "work-item" && entries[1].threads.map((member) => member.id),
-    ).toEqual(["review", "triage"]);
+      entries.map((entry) =>
+        entry.kind === "work-item" ? entry.threads.map((member) => member.id) : entry.thread.id,
+      ),
+    ).toEqual([["other-ticket"], ["review", "triage"], "other-project"]);
   });
 
   it("reads keys only from a project's tracker binding", () => {

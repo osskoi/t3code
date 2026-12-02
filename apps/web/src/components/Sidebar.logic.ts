@@ -1135,8 +1135,8 @@ export type SidebarListEntry =
   | SidebarWorkItemEntry;
 
 /**
- * A list's rows with the threads of each shared work item folded under one row. A closed work
- * item still lists the open thread, like a closed folder.
+ * A list's rows with each work item's threads folded under one row, even a lone one. A closed
+ * work item still lists the open thread, like a closed folder.
  */
 export function groupSidebarWorkItems(input: {
   readonly threads: readonly SidebarThreadSummary[];

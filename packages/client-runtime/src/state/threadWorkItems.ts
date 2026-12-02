@@ -166,7 +166,7 @@ function describeWorkItem(members: ReadonlyArray<ThreadIdentity>): ThreadWorkIte
 }
 
 /**
- * The work item of each thread that shares one. A thread names at most one issue (its first
+ * The work item of each thread that names one. A thread names at most one issue (its first
  * linked issue, else a key in its branch or title) and its current pull request, so it can join an
  * issue's threads to a pull request's, but a thread linking several issues never merges them.
  */
@@ -205,7 +205,6 @@ export function resolveThreadWorkItems(
   }
   const workItemByThreadKey = new Map<string, ThreadWorkItem>();
   for (const members of membersByRoot.values()) {
-    if (members.length < 2) continue;
     const workItem = describeWorkItem(members);
     for (const { thread } of members) {
       workItemByThreadKey.set(
@@ -226,8 +225,8 @@ export type ThreadListEntry<T> =
     };
 
 /**
- * Folds a list's threads that share a work item into one entry, placed where its first thread
- * stood. A work item with one thread in this list stays a plain thread.
+ * Folds a list's threads into one entry per work item, placed where its first thread stood, even
+ * when only one thread of it is in this list. Threads with no work item stay plain threads.
  */
 export function groupThreadsByWorkItem<T>(
   threads: ReadonlyArray<T>,
@@ -245,7 +244,7 @@ export function groupThreadsByWorkItem<T>(
   for (const thread of threads) {
     const workItem = workItemOf(thread);
     const members = workItem === undefined ? undefined : membersById.get(workItem.id);
-    if (workItem === undefined || members === undefined || members.length < 2) {
+    if (workItem === undefined || members === undefined) {
       entries.push({ kind: "thread", thread });
     } else if (members[0] === thread) {
       entries.push({ kind: "work-item", workItem, threads: members });
