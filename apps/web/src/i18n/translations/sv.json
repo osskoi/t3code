@@ -22091,5 +22091,23 @@
   "9ed416604a3e6a5f": "Konversationen följer med tråden. Filerna ligger kvar i den nuvarande mappen.",
   "6837963e9a802a65": "Nuvarande mapp",
   "cf13d3cec58613fb": "Inget projekt",
-  "dbdefddd97dbdbac": "Flytta tråd"
+  "dbdefddd97dbdbac": "Flytta tråd",
+  "8111331c6edb2e9b": "Gruppera trådar efter arbetsuppgift",
+  "1012712b761275b4": "Återställ gruppering efter arbetsuppgift till standard",
+  "d77d2ca7edaa5752": "Samlar trådar som delar ett ärende eller en pull request på en rad. De matchas på ett länkat ärende, en länkad pull request eller den länkade ärendehanterarens ärendenyckel i en gren eller titel.",
+  "6c311ce653d5587f": "ärende issue pull request nyckel gren sidofält samla relaterade trådar",
+  "3df9ac0246265562": "Behöver dig",
+  "62c49d11e3c7e98a": "Arbetar",
+  "983d22678415b068": "Klar",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " tråd"],
+        "other": [["count"], " trådar"]
+      }
+    ]
+  ]
 }

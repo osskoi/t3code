@@ -22295,5 +22295,23 @@
   "9ed416604a3e6a5f": "Der Gesprächsverlauf bleibt im Thread. Die Dateien bleiben in ihrem aktuellen Ordner.",
   "6837963e9a802a65": "Aktueller Ordner",
   "cf13d3cec58613fb": "Kein Projekt",
-  "dbdefddd97dbdbac": "Thread verschieben"
+  "dbdefddd97dbdbac": "Thread verschieben",
+  "8111331c6edb2e9b": "Threads nach Arbeitspaket gruppieren",
+  "1012712b761275b4": "Gruppierung nach Arbeitspaket auf Standard zurücksetzen",
+  "d77d2ca7edaa5752": "Fasst Threads, die ein Ticket oder einen Pull Request teilen, in einer Zeile zusammen. Sie werden über ein verknüpftes Issue, einen verknüpften Pull Request oder den Issue-Schlüssel des verknüpften Trackers im Branch oder Titel zugeordnet.",
+  "6c311ce653d5587f": "Ticket Issue Pull Request Schlüssel Branch Seitenleiste zusammenfassen zusammengehörige Threads",
+  "3df9ac0246265562": "Braucht dich",
+  "62c49d11e3c7e98a": "Arbeitet",
+  "983d22678415b068": "Fertig",
+  "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Thread"],
+        "other": [["count"], " Threads"]
+      }
+    ]
+  ]
 }
