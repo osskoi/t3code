@@ -22094,7 +22094,7 @@
   "dbdefddd97dbdbac": "Flytta tråd",
   "8111331c6edb2e9b": "Gruppera trådar efter arbetsuppgift",
   "1012712b761275b4": "Återställ gruppering efter arbetsuppgift till standard",
-  "d77d2ca7edaa5752": "Samlar trådar som delar ett ärende eller en pull request på en rad. De matchas på ett länkat ärende, en länkad pull request eller den länkade ärendehanterarens ärendenyckel i en gren eller titel.",
+  "38c5e11a95803e14": "Visar trådar under en rad för ärendet eller pull requesten de hör till. De matchas på ett länkat ärende, en länkad pull request eller den länkade ärendehanterarens ärendenyckel i en gren eller titel.",
   "6c311ce653d5587f": "ärende issue pull request nyckel gren sidofält samla relaterade trådar",
   "3df9ac0246265562": "Behöver dig",
   "62c49d11e3c7e98a": "Arbetar",
