@@ -23049,7 +23049,7 @@
   "8aa9ad39cfb09049": "O relay está limitando as atualizações de atividade do agente deste ambiente.",
   "8111331c6edb2e9b": "Agrupar threads por item de trabalho",
   "1012712b761275b4": "Redefinir o agrupamento por item de trabalho para o padrão",
-  "d77d2ca7edaa5752": "Junta em uma linha as threads que compartilham um ticket ou pull request. Elas correspondem por uma issue vinculada, um pull request vinculado ou a chave de issue do rastreador vinculado em um branch ou título.",
+  "38c5e11a95803e14": "Mostra as threads sob uma linha do ticket ou pull request a que pertencem. Elas correspondem por uma issue vinculada, um pull request vinculado ou a chave de issue do rastreador vinculado em um branch ou título.",
   "6c311ce653d5587f": "ticket issue pull request chave branch barra lateral agrupar threads relacionadas",
   "3df9ac0246265562": "Precisa de você",
   "62c49d11e3c7e98a": "Trabalhando",

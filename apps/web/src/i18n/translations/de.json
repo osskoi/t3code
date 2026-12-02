@@ -23108,7 +23108,7 @@
   "8aa9ad39cfb09049": "Das Relay begrenzt Agentenaktivitäts-Updates von dieser Umgebung.",
   "8111331c6edb2e9b": "Threads nach Arbeitspaket gruppieren",
   "1012712b761275b4": "Gruppierung nach Arbeitspaket auf Standard zurücksetzen",
-  "d77d2ca7edaa5752": "Fasst Threads, die ein Ticket oder einen Pull Request teilen, in einer Zeile zusammen. Sie werden über ein verknüpftes Issue, einen verknüpften Pull Request oder den Issue-Schlüssel des verknüpften Trackers im Branch oder Titel zugeordnet.",
+  "38c5e11a95803e14": "Zeigt Threads unter einer Zeile für das Ticket oder den Pull Request, zu dem sie gehören. Sie werden über ein verknüpftes Issue, einen verknüpften Pull Request oder den Issue-Schlüssel des verknüpften Trackers im Branch oder Titel zugeordnet.",
   "6c311ce653d5587f": "Ticket Issue Pull Request Schlüssel Branch Seitenleiste zusammenfassen zusammengehörige Threads",
   "3df9ac0246265562": "Braucht dich",
   "62c49d11e3c7e98a": "Arbeitet",

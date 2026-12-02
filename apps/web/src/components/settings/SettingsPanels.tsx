@@ -1018,8 +1018,9 @@ export function GeneralSettingsPanel() {
           {...setting("work-item-grouping")}
           description={
             <T>
-              Fold threads that share a ticket or pull request into one row. They match on a linked
-              issue, a linked pull request, or the linked tracker's issue key in a branch or title.
+              Show threads under a row for the ticket or pull request they belong to. They match on
+              a linked issue, a linked pull request, or the linked tracker's issue key in a branch
+              or title.
             </T>
           }
           resetAction={

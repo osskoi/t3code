@@ -24674,7 +24674,7 @@
   "8aa9ad39cfb09049": "Relay ogranicza aktualizacje aktywności agenta z tego środowiska.",
   "8111331c6edb2e9b": "Grupuj wątki według zadania",
   "1012712b761275b4": "Zresetuj grupowanie według zadania do domyślnego",
-  "d77d2ca7edaa5752": "Łączy w jeden wiersz wątki dotyczące tego samego zgłoszenia lub pull requesta. Są dopasowywane po powiązanym zgłoszeniu, powiązanym pull requeście albo kluczu zgłoszenia powiązanego systemu w nazwie gałęzi lub tytule.",
+  "38c5e11a95803e14": "Pokazuje wątki pod wierszem zgłoszenia lub pull requesta, do którego należą. Są dopasowywane po powiązanym zgłoszeniu, powiązanym pull requeście albo kluczu zgłoszenia powiązanego systemu w nazwie gałęzi lub tytule.",
   "6c311ce653d5587f": "zgłoszenie issue pull request klucz gałąź pasek boczny grupuj powiązane wątki",
   "3df9ac0246265562": "Czeka na ciebie",
   "62c49d11e3c7e98a": "Pracuje",
