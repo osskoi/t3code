@@ -3,9 +3,13 @@ import { isAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContext
 import {
   CommandId,
   type ChatAttachment,
+  findIssueKey,
+  issueKeyPattern,
+  issueTrackerBindingScopes,
   type MessageId,
   type OrchestrationV2AppThread,
   type OrchestrationV2ConversationMessage,
+  type ProjectId,
   type RunId,
   type ServerSettingsError,
   TextGenerationError,
@@ -21,6 +25,7 @@ import * as Option from "effect/Option";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 
+import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import type { OrchestratorV2Error } from "./Orchestrator.ts";
@@ -87,6 +92,32 @@ const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const textGeneration = yield* TextGeneration.TextGeneration;
   const fileSystem = yield* FileSystem.FileSystem;
+  const issueTrackerBindings = yield* IssueTrackerBindings.IssueTrackerBindingsRepository;
+
+  /**
+   * A thread that opens on an issue of its project's bound tracker is titled with that issue's
+   * key, which the title model tends to drop as an incidental detail. `openings` are the texts
+   * that can name the issue, the first to name one winning.
+   */
+  const withIssueKey = Effect.fn("ThreadTitleRegenerationService.withIssueKey")(function* (input: {
+    readonly projectId: ProjectId;
+    readonly title: string;
+    readonly openings: ReadonlyArray<string | undefined>;
+  }) {
+    // An unreadable binding costs the key, not the title.
+    const binding = yield* issueTrackerBindings.list(input.projectId).pipe(
+      Effect.map((bindings) => bindings.get(input.projectId)),
+      Effect.orElseSucceed(() => undefined),
+    );
+    if (binding === undefined) return input.title;
+    const pattern = issueKeyPattern(issueTrackerBindingScopes(binding));
+    if (findIssueKey(input.title, pattern) !== null) return input.title;
+    for (const opening of input.openings) {
+      const key = findIssueKey(opening ?? null, pattern);
+      if (key !== null) return `${key}: ${input.title}`;
+    }
+    return input.title;
+  });
 
   const complete = (input: {
     readonly threadId: ThreadId;
@@ -237,10 +268,19 @@ const make = Effect.gen(function* () {
         projectId: projection.thread.projectId,
       });
       const generatedTitle = result.title.trim();
-      return generatedTitle === "New thread" ||
-        (input.kind.type === "regenerate" && generatedTitle === projection.thread.title.trim())
+      if (generatedTitle === "New thread") return { status: "unchanged" as const };
+      const title = yield* withIssueKey({
+        projectId: projection.thread.projectId,
+        title: generatedTitle,
+        // A fork that says nothing of the issue stays on its source's.
+        openings: [
+          projection.messages.find((message) => message.role === "user")?.text,
+          inherited?.title,
+        ],
+      });
+      return input.kind.type === "regenerate" && title === projection.thread.title.trim()
         ? { status: "unchanged" as const }
-        : { status: "renamed" as const, title: result.title };
+        : { status: "renamed" as const, title };
     }).pipe(
       Effect.retry({
         times: input.kind.type === "initial" ? 2 : 0,

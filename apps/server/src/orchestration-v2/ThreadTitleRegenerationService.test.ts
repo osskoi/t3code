@@ -5,6 +5,7 @@ import {
   ChatAttachmentId,
   type ChatAttachment,
   EventId,
+  IssueTrackerKind,
   MessageId,
   ProjectId,
   ProviderDriverKind,
@@ -23,6 +24,7 @@ import * as Option from "effect/Option";
 import * as TestClock from "effect/testing/TestClock";
 import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@t3tools/shared/composerContextReferences";
 
+import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -71,6 +73,7 @@ function makeHarness(
     Layer.provide(CommandReceiptStore.layer.pipe(Layer.provide(layerDatabase))),
   );
   const layerOutbox = EffectOutbox.layer.pipe(Layer.provide(layerDatabase));
+  const layerIssueTrackerBindings = IssueTrackerBindings.layer.pipe(Layer.provide(layerDatabase));
   const generateThreadTitle = vi.fn(
     options.generateTitle ?? (() => Effect.succeed({ title: "Generated title" })),
   );
@@ -106,6 +109,7 @@ function makeHarness(
         layerProjectedProjects,
         Layer.mock(TextGeneration.TextGeneration)({ generateThreadTitle }),
         layerServerSettings,
+        layerIssueTrackerBindings,
         NodeServices.layer,
       ),
     ),
@@ -116,6 +120,7 @@ function makeHarness(
       layerThreadManagement,
       layerTitleRegeneration,
       layerOutbox,
+      layerIssueTrackerBindings,
       layerDatabase,
     ),
     generateThreadTitle,
@@ -533,6 +538,46 @@ describe("ThreadTitleRegenerationService", () => {
           }).pipe(Effect.provide(harness.layer));
         }
       }),
+  );
+
+  it.effect("titles a thread that opens on a tracked issue with the issue's key", () =>
+    Effect.gen(function* () {
+      const harness = makeHarness();
+      yield* Effect.gen(function* () {
+        const threads = yield* ThreadManagement.ThreadManagementService;
+        const service = yield* ThreadTitleRegeneration.ThreadTitleRegenerationService;
+        const bindings = yield* IssueTrackerBindings.IssueTrackerBindingsRepository;
+        yield* bindings.set({
+          projectId,
+          binding: { tracker: IssueTrackerKind.make("linear"), scope: "ABC" },
+          updatedAt: "2026-06-20T00:00:00.000Z",
+        });
+        for (const [name, text, expectedTitle] of [
+          ["tracked", "abc-123 why do sessions expire early?", "ABC-123: Generated title"],
+          ["untracked", "XYZ-9 why do sessions expire early?", "Generated title"],
+        ] as const) {
+          const threadId = yield* createThread({
+            command: `issue-key:${name}:create`,
+            thread: `issue-key:${name}:thread`,
+          });
+          yield* dispatchUserMessage({ command: `issue-key:${name}:message`, threadId, text });
+          const requestId = yield* armRegeneration({
+            command: `issue-key:${name}:title`,
+            threadId,
+          });
+          yield* service.execute({
+            threadId,
+            requestId,
+            kind: {
+              type: "initial",
+              messageId: MessageId.make(`issue-key:${name}:message:message`),
+            },
+          });
+          const projection = yield* threads.getThreadProjection(threadId);
+          assert.equal(projection.thread.title, expectedTitle);
+        }
+      }).pipe(Effect.provide(harness.layer));
+    }),
   );
 
   it.effect("arms and clears the regeneration marker through metadata commands", () =>

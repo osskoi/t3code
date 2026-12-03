@@ -2,8 +2,7 @@ import {
   createIssueTrackerEnvironmentAtoms,
   issueTrackerBindings,
 } from "@t3tools/client-runtime/state/issue-trackers";
-import { issueKeyPattern } from "@t3tools/client-runtime/state/thread-work-items";
-import { issueTrackerBindingScopes } from "@t3tools/contracts";
+import { issueKeyPattern, issueTrackerBindingScopes } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

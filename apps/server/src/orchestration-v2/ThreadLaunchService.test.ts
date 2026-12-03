@@ -50,6 +50,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as TestClock from "effect/testing/TestClock";
 
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
+import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as ProjectService from "../project/ProjectService.ts";
@@ -339,6 +340,7 @@ function makeHarness(options: HarnessOptions = {}) {
         layerThreadManagement,
         layerProjectedProjects,
         layerExternalServices,
+        IssueTrackerBindings.layer.pipe(Layer.provide(layerDatabase)),
         NodeServices.layer,
       ),
     ),
