@@ -72,9 +72,10 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
     : null;
   const hasCount = collapsed && hiddenThreads.length > 0;
   return (
+    // An open work item above ends with its own 0.375rem, so the folder keeps the same 0.5rem break.
     <li
       data-testid="sidebar-project-folder"
-      className="group/project-folder relative mt-2 list-none first:mt-0"
+      className="group/project-folder relative mt-2 list-none first:mt-0 [[data-threads-shown]+&]:mt-0.5"
     >
       <button
         type="button"

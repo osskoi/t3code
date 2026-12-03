@@ -120,12 +120,19 @@ export function SidebarWorkItemGroup(
           }}, ${{ state: pullRequestState.label }}`;
   const name = workItem.title ?? workItem.key ?? `#${workItem.pullRequest?.number}`;
   const count = entry.threads.length;
+  const showsThreads = entry.shownThreads.length > 0;
   const countLabel = gt`${plural(
     { count },
     { one: part`${{ count }} thread`, other: part`${{ count }} threads` },
   )}`;
   return (
-    <li ref={ref} style={style} data-testid="sidebar-work-item" className="list-none">
+    <li
+      ref={ref}
+      style={style}
+      data-testid="sidebar-work-item"
+      data-threads-shown={showsThreads || undefined}
+      className="list-none"
+    >
       <button
         type="button"
         data-sidebar-row={rowId}
@@ -189,12 +196,14 @@ export function SidebarWorkItemGroup(
           )}
         </span>
       </button>
-      {entry.shownThreads.length > 0 ? (
+      {showsThreads ? (
+        // The rail hangs from the header's status icon, which ends 1.5rem above this list, and draws
+        // over the rows so an opaque hover or active row doesn't break it.
         <ul
           role="group"
           aria-label={name}
           className={cn(
-            "relative flex flex-col gap-px before:pointer-events-none before:absolute before:inset-y-1 before:w-px before:bg-sidebar-border",
+            "relative isolate mb-1.5 flex flex-col gap-px before:pointer-events-none before:absolute before:-top-6 before:bottom-1 before:z-1 before:w-px before:bg-sidebar-foreground/20",
             inFolder ? "ps-6.5 before:start-11" : "before:start-4.5",
           )}
         >
