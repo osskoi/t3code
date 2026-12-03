@@ -1,6 +1,7 @@
 import {
   EnvironmentId,
   IssueTrackerKind,
+  issueKeyPattern,
   ProjectId,
   ThreadId,
   type ThreadIssueLink,
@@ -8,11 +9,7 @@ import {
 } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import {
-  groupThreadsByWorkItem,
-  issueKeyPattern,
-  resolveThreadWorkItems,
-} from "./threadWorkItems.ts";
+import { groupThreadsByWorkItem, resolveThreadWorkItems } from "./threadWorkItems.ts";
 
 const environmentId = EnvironmentId.make("environment-1");
 const projectId = ProjectId.make("project-1");

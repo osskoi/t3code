@@ -1,4 +1,4 @@
-import type { ThreadIssueLink, ThreadPullRequestLink } from "@t3tools/contracts";
+import { findIssueKey, type ThreadIssueLink, type ThreadPullRequestLink } from "@t3tools/contracts";
 
 import { scopedThreadKey, scopeThreadRef } from "../environment/scoped.ts";
 import {
@@ -27,24 +27,6 @@ export interface ThreadWorkItem {
   readonly key: string | null;
   readonly title: string | null;
   readonly pullRequest: ThreadPullRequestLink | null;
-}
-
-const SCOPE_PATTERN = /^[A-Za-z][A-Za-z0-9_]*$/;
-
-/**
- * Matches an issue key of the tracker scopes a project is bound to: scope `ABC` matches `ABC-123`
- * and the `abc-123` a branch name writes. Null when no scope can prefix a key.
- */
-export function issueKeyPattern(scopes: ReadonlyArray<string>): RegExp | null {
-  const prefixes = scopes.map((scope) => scope.trim()).filter((scope) => SCOPE_PATTERN.test(scope));
-  if (prefixes.length === 0) return null;
-  return new RegExp(`(?<![A-Za-z0-9])(${prefixes.join("|")})-(\\d+)(?![0-9])`, "i");
-}
-
-function findIssueKey(text: string | null, pattern: RegExp | null): string | null {
-  if (text === null || pattern === null) return null;
-  const match = pattern.exec(text);
-  return match === null ? null : `${match[1]!.toUpperCase()}-${match[2]}`;
 }
 
 /** The thread's first-linked issue, which names its work item when it links several. */
