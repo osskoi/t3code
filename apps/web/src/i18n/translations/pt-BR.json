@@ -12998,16 +12998,7 @@
   "62c49d11e3c7e98a": "Trabalhando",
   "983d22678415b068": "Concluído",
   "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
-  "d95855c349d15cb6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " thread"],
-        "other": [["count"], " threads"]
-      }
-    ]
-  ],
+  "d95855c349d15cb6": [["count", "plural", { "one": [["count"], " thread"], "other": [["count"], " threads"] }]],
   "66d9d64f86af6d49": "Use letras, números e sublinhados no nome e não comece com um número.",
   "39c008a0b477ef12": "Este provedor já tem uma variável com esse nome.",
   "9f9e7a9a88cb93e1": "Esta variável tem um campo próprio em Configuração. Defina-a lá.",

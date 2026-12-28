@@ -13038,16 +13038,7 @@
   "62c49d11e3c7e98a": "Trabajando",
   "983d22678415b068": "Terminado",
   "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
-  "d95855c349d15cb6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " hilo"],
-        "other": [["count"], " hilos"]
-      }
-    ]
-  ],
+  "d95855c349d15cb6": [["count", "plural", { "one": [["count"], " hilo"], "other": [["count"], " hilos"] }]],
   "66d9d64f86af6d49": "Usa letras, números y guiones bajos en el nombre, y no lo empieces con un número.",
   "39c008a0b477ef12": "Este proveedor ya tiene una variable con ese nombre.",
   "9f9e7a9a88cb93e1": "Esta variable tiene su propio campo en Configuración. Defínela ahí.",

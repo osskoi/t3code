@@ -13292,16 +13292,7 @@
   "62c49d11e3c7e98a": "Arbeitet",
   "983d22678415b068": "Fertig",
   "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
-  "d95855c349d15cb6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Thread"],
-        "other": [["count"], " Threads"]
-      }
-    ]
-  ],
+  "d95855c349d15cb6": [["count", "plural", { "one": [["count"], " Thread"], "other": [["count"], " Threads"] }]],
   "66d9d64f86af6d49": "Verwende für den Namen Buchstaben, Ziffern und Unterstriche und beginne nicht mit einer Ziffer.",
   "39c008a0b477ef12": "Dieser Anbieter hat bereits eine Variable mit diesem Namen.",
   "9f9e7a9a88cb93e1": "Diese Variable hat unter Einrichtung ein eigenes Feld. Lege sie dort fest.",

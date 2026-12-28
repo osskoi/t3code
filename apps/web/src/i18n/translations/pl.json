@@ -13863,18 +13863,7 @@
   "62c49d11e3c7e98a": "Pracuje",
   "983d22678415b068": "Gotowe",
   "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
-  "d95855c349d15cb6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " wątek"],
-        "few": [["count"], " wątki"],
-        "many": [["count"], " wątków"],
-        "other": [["count"], " wątku"]
-      }
-    ]
-  ],
+  "d95855c349d15cb6": [["count", "plural", { "one": [["count"], " wątek"], "few": [["count"], " wątki"], "many": [["count"], " wątków"], "other": [["count"], " wątku"] }]],
   "66d9d64f86af6d49": "Użyj w nazwie liter, cyfr i podkreśleń i nie zaczynaj jej od cyfry.",
   "39c008a0b477ef12": "Ten dostawca ma już zmienną o tej nazwie.",
   "9f9e7a9a88cb93e1": "Ta zmienna ma własne pole w sekcji Konfiguracja. Ustaw ją tam.",

@@ -13097,16 +13097,7 @@
   "62c49d11e3c7e98a": "En cours",
   "983d22678415b068": "Terminé",
   "2f94987b7f3c10f1": ["#", ["number"], ", ", ["state"]],
-  "d95855c349d15cb6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " fil"],
-        "other": [["count"], " fils"]
-      }
-    ]
-  ],
+  "d95855c349d15cb6": [["count", "plural", { "one": [["count"], " fil"], "other": [["count"], " fils"] }]],
   "66d9d64f86af6d49": "Utilisez des lettres, des chiffres et des tirets bas pour le nom, sans commencer par un chiffre.",
   "39c008a0b477ef12": "Ce fournisseur a déjà une variable portant ce nom.",
   "9f9e7a9a88cb93e1": "Cette variable a son propre champ dans Configuration. Définissez-la à cet endroit.",
