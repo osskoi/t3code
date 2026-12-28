@@ -1,4 +1,5 @@
-import { findIssueKey, type ThreadIssueLink, type ThreadPullRequestLink } from "@t3tools/contracts";
+import { findIssueKey, type ThreadIssueLink } from "@t3tools/contracts/issue";
+import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
 
 import { scopedThreadKey, scopeThreadRef } from "../environment/scoped.ts";
 import {

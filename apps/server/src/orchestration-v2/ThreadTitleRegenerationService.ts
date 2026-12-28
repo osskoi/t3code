@@ -3,19 +3,19 @@ import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { isAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
 import {
   CommandId,
-  type ChatAttachment,
-  findIssueKey,
-  issueKeyPattern,
-  issueTrackerBindingScopes,
   type MessageId,
-  type OrchestrationV2AppThread,
-  type OrchestrationV2ConversationMessage,
   type ProjectId,
   type RunId,
-  type ServerSettingsError,
-  TextGenerationError,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
+import { TextGenerationError } from "@t3tools/contracts/git";
+import { findIssueKey, issueKeyPattern, issueTrackerBindingScopes } from "@t3tools/contracts/issue";
+import type {
+  OrchestrationV2AppThread,
+  OrchestrationV2ConversationMessage,
+} from "@t3tools/contracts/orchestrationV2";
+import type { ServerSettingsError } from "@t3tools/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -262,6 +262,12 @@ const make = Effect.gen(function* () {
         modelSelection: settings.textGenerationModelSelection,
         projectId: projection.thread.projectId,
       });
+      if (result.declined) {
+        return {
+          status: "failed" as const,
+          message: "The model declined to write a title for this thread.",
+        };
+      }
       const generatedTitle = result.title.trim();
       if (generatedTitle === "New thread") return { status: "unchanged" as const };
       const title = yield* withIssueKey({

@@ -1,12 +1,6 @@
-import {
-  EnvironmentId,
-  IssueTrackerKind,
-  issueKeyPattern,
-  ProjectId,
-  ThreadId,
-  type ThreadIssueLink,
-  type ThreadPullRequestLink,
-} from "@t3tools/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { issueKeyPattern, IssueTrackerKind, type ThreadIssueLink } from "@t3tools/contracts/issue";
+import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
 import { describe, expect, it } from "vite-plus/test";
 
 import { groupThreadsByWorkItem, resolveThreadWorkItems } from "./threadWorkItems.ts";
